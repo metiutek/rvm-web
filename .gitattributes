@@ -1,0 +1,2 @@
+# the web UI is HTML; keep the language bar showing the Python tool it is
+*.html linguist-detectable=false
