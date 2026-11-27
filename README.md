@@ -224,4 +224,4 @@ MIT
 
 ---
 
-made by https://metiu.xyz/
+Created by [Mattia Cibin (Metiu)](https://metiu.xyz/) — independent developer from Italy.
