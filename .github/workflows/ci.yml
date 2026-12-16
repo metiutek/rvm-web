@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
       - name: Install (CPU torch)
-        run: uv pip install --system --torch-backend cpu -e .
+        # il Python di sistema del runner e' 3.14 e gestito da apt: venv 3.12 (requires-python <3.13)
+        run: uv venv --python 3.12 && uv pip install --torch-backend cpu -e .
       - name: Import check
-        run: python -c "import rvm, rvm.main, rvm.processing; print('OK', rvm.__version__)"
+        run: .venv/bin/python -c "import rvm, rvm.main, rvm.processing; print('OK', rvm.__version__)"
