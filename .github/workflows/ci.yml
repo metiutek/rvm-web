@@ -9,6 +9,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
       - name: Install (CPU torch)
-        run: uv pip install --system "torch>=2.2.0" "torchvision>=0.17.0" -e ".[cpu]"
+        run: uv pip install --system --torch-backend cpu -e .
       - name: Import check
-        run: python -c "import rvm_web, rvm_web.main, rvm_web.processing; print('OK', rvm_web.__version__)"
+        run: python -c "import rvm, rvm.main, rvm.processing; print('OK', rvm.__version__)"

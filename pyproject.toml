@@ -31,7 +31,10 @@ dependencies = [
     "pims>=0.6.0",
     "torch>=2.2.0",
     "torchvision>=0.17.0",
-    "rembg[cpu]>=2.0.50",
+    # 2.0.82 chiude GHSA su modelli caricati e SSRF; sui Mac Intel demucs vuole numpy<2,
+    # che rembg recente non accetta, e rembg recente vuole Python 3.11: li' resta la vecchia
+    "rembg[cpu]>=2.0.82; python_version >= '3.11' and (sys_platform != 'darwin' or platform_machine != 'x86_64')",
+    "rembg[cpu]>=2.0.50; python_version < '3.11' or (sys_platform == 'darwin' and platform_machine == 'x86_64')",
     "pillow>=10.0.0",
     "numpy>=1.24.0",
     "imageio-ffmpeg>=0.4.9",
