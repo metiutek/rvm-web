@@ -100,6 +100,9 @@ rvm
 A browser window opens automatically at `http://localhost:7860`.
 (The old `rvm-web` command still works as an alias.)
 
+To update, close it and run `uv tool upgrade rvm`. If you installed from a git
+clone (`uv tool install --editable .`), run `rvm update`.
+
 ### CUDA (NVIDIA GPU) — recommended
 
 On Windows, PyPI serves **CPU-only** torch by default. To get GPU

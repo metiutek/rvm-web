@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import multiprocessing as mp
+import sys
 import threading
 import webbrowser
 from pathlib import Path
@@ -432,6 +433,11 @@ async def api_media(path: str) -> FileResponse:
 
 def main() -> None:
     mp.freeze_support()
+
+    if sys.argv[1:] in (["update"], ["upgrade"]):
+        from .update import update
+        update()
+        return
 
     def open_browser() -> None:
         import time
